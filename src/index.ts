@@ -11,7 +11,6 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-// Middlewares
 app.use((req, res, next) => {
   res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
   res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
@@ -37,7 +36,6 @@ app.get('/', (req, res) => {
 // Rutas
 app.use('/api/artistas', artistaRoutes);
 
-// Iniciar servidor después de conectar MongoDB
 const iniciarServidor = async () => {
   await connectDb();
 
@@ -53,15 +51,4 @@ iniciarServidor();
 
 
 // Empezar con los Usuarios login, logout, etc.
-// import session from 'express-session';
-// declare module 'express-session' {
-// interface SessionData {
-// username: string;
-// }
-// }
-// app.use(session({
-// secret: 'un-secreto-seguro',
-// resave: false,
-// saveUninitialized: false,
-// }))
 // Segunda parte creacion de listas y likes de canciones
